@@ -31,7 +31,7 @@ RUN --mount=type=bind,from=spack-packages,target=/spack-packages \
 
 # Install the software, remove unnecessary deps
 #RUN spack --env {{ paths.environment }} repo remove custom_repo
-RUN spack isolate
+RUN spack isolate --self --reuse-old
 RUN spack --env {{ paths.environment }} repo add '{{ paths.environment }}/custom_repo'
 RUN cat {{ paths.environment }}/spack.yaml
 
