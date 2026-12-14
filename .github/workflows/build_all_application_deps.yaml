@@ -408,7 +408,6 @@ jobs:
             echo "cosign verify --key cosign.pub ${image_ref}@sha256:${repo_digest}"
             echo "\`\`\`"
             echo ""
-            echo "**Note:** Spack OCI build-cache packages are not GPG-signed."
           } >> ${GITHUB_STEP_SUMMARY}
 
           if [ "$app_rc" -ne 0 ]; then echo "install-time error!"; exit 1; fi
