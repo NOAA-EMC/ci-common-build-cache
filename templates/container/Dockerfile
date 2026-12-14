@@ -31,6 +31,7 @@ RUN --mount=type=bind,from=spack-packages,target=/spack-packages \
 
 # Install the software, remove unnecessary deps
 #RUN spack --env {{ paths.environment }} repo remove custom_repo
+RUN spack isolate
 RUN spack --env {{ paths.environment }} repo add '{{ paths.environment }}/custom_repo'
 RUN cat {{ paths.environment }}/spack.yaml
 
@@ -97,7 +98,6 @@ RUN { \
       && echo 'export SPACK_ROOT=/opt/spack' \
       && echo 'export PATH=/opt/spack/bin:$PATH' \
       && echo '. $SPACK_ROOT/share/spack/setup-env.sh' \
-      && echo 'spack isolate' \
       && echo 'spack env activate /opt/spack-environment' \
       && echo '. /opt/spack-helpers/source_me.sh >/dev/null 2>&1' \
       && echo 'export PATH=/usr/bin:$PATH' \
